@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DinoDino Post</title>
+<style>
+@font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Jost;src:url(fonts/jost-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Jost;src:url(fonts/jost-500.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{color-scheme:light;--g:#F2E6BF;--gd:#E3D29C;--bk:#6E1F2D;--iv:#FBF6EA;--br:#C9AD72;--ink:#2E2A25;--wood:#7A3B2A;--bl:#6E7B8B}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--iv);color:var(--ink);font:17px/1.55 Jost,system-ui,sans-serif;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:auto;padding:0 max(5vw,18px)}
+section{padding:clamp(54px,9vw,110px) 0;position:relative}
+h1,h2,h3{font-family:Bodoni,'Didot',Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+h2{font-size:clamp(26px,5vw,44px);letter-spacing:.34em;text-transform:uppercase;text-align:center}
+h2::after{content:"";display:block;width:54px;height:1px;background:currentColor;margin:22px auto 0;opacity:.6}
+h3{font-size:14px;font-family:Jost;font-weight:500;letter-spacing:.3em;text-transform:uppercase;margin:44px 0 18px;display:flex;align-items:center;gap:16px}
+h3::after{content:"";flex:1;height:1px;background:currentColor;opacity:.25}
+.cap{font-size:12px;letter-spacing:.3em;text-transform:uppercase}
+.wm{font-family:Bodoni,serif;letter-spacing:.42em;text-decoration:none;white-space:nowrap}
+.btn{font:500 12px Jost;letter-spacing:.3em;text-transform:uppercase;background:none;border:1px solid currentColor;color:inherit;padding:12px 18px;cursor:pointer;min-height:44px}
+.btn:hover,.btn[aria-pressed=true]{background:var(--bk);color:var(--iv);border-color:var(--bk)}
+:focus-visible{outline:2px solid var(--bl);outline-offset:3px}
+
+header{position:sticky;top:0;z-index:20;background:var(--bk);color:var(--br)}
+header .wrap{display:flex;align-items:center;gap:26px;padding-top:14px;padding-bottom:14px}
+header .wm{font-size:20px;color:var(--br)}
+nav{display:flex;gap:22px;overflow-x:auto;white-space:nowrap;margin-left:auto;scrollbar-width:none}
+nav a{text-decoration:none;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--iv);padding:10px 0}
+nav a:hover{color:var(--br)}
+
+/* Buch */
+#buch{background:var(--g);padding-bottom:0;overflow:hidden}
+#buch h1{font-size:clamp(34px,8vw,84px);letter-spacing:.42em;margin-right:-.42em;text-align:center}
+#buch .sub{text-align:center;margin-top:16px}
+.stage{perspective:2200px;margin:clamp(30px,5vw,56px) auto 0;width:min(96vw,820px);position:relative;z-index:3}
+.book{position:relative;aspect-ratio:2/1;transition:transform .9s ease;transform-style:preserve-3d}
+.book.start{transform:translateX(-25%)}
+.book.end{transform:translateX(25%)}
+.leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.1,.2,1);cursor:pointer}
+.leaf.fl{transform:rotateY(-180deg)}
+.leaf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 4px 14px rgba(60,30,10,.16)}
+.leaf img.bck{transform:rotateY(180deg)}
+.bctl{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:26px;flex-wrap:wrap}
+.bctl .pos{min-width:70px;text-align:center}
+.walk{position:relative;height:clamp(110px,17vw,190px);margin-top:clamp(20px,4vw,40px);border-bottom:10px solid var(--bk)}
+.walk .w{position:absolute;bottom:0;left:0;height:100%;animation:walk 34s linear infinite}
+.walk .w img{height:100%;animation:step .46s ease-in-out infinite alternate;transform-origin:50% 100%}
+.walk .w:nth-child(2){animation-delay:-8.5s}.walk .w:nth-child(3){animation-delay:-17s}.walk .w:nth-child(4){animation-delay:-25.5s}
+.walk .w:nth-child(2) img{animation-delay:-.2s}.walk .w:nth-child(4) img{animation-delay:-.3s}
+.walk .w:nth-child(1) img{height:78%;margin-top:22%}.walk .w:nth-child(3) img{height:76%;margin-top:24%}.walk .w:nth-child(4) img{height:74%;margin-top:26%}
+@keyframes walk{from{transform:translateX(-160px)}to{transform:translateX(100vw)}}
+@keyframes step{from{transform:translateY(0) rotate(-2.5deg)}to{transform:translateY(-7px) rotate(2.5deg)}}
+.env{display:block;aspect-ratio:62/42;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2062%2042%27%3E%3Crect%20x%3D%271%27%20y%3D%271%27%20width%3D%2760%27%20height%3D%2740%27%20fill%3D%27%23FBF6EA%27%20stroke%3D%27%232E2A25%27%20stroke-width%3D%271.4%27%20stroke-linejoin%3D%27round%27/%3E%3Cpath%20d%3D%27M1%2041%20L24%2020%20M61%2041%20L38%2020%27%20stroke%3D%27%232E2A25%27%20stroke-width%3D%271.1%27%20fill%3D%27none%27/%3E%3Cpath%20d%3D%27M1%201%20L31%2025%20L61%201%27%20fill%3D%27%23FBF6EA%27%20stroke%3D%27%232E2A25%27%20stroke-width%3D%271.4%27%20stroke-linejoin%3D%27round%27/%3E%3Crect%20x%3D%2727%27%20y%3D%2719%27%20width%3D%278%27%20height%3D%276%27%20fill%3D%27%236E1F2D%27/%3E%3C/svg%3E") center/contain no-repeat}
+.flieger{display:block;aspect-ratio:64/44;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2044%27%3E%3Cpath%20d%3D%27M2%2020%20L62%202%20L40%2042%20L30%2027%20Z%27%20fill%3D%27%23FBF6EA%27%20stroke%3D%27%232E2A25%27%20stroke-width%3D%271.4%27%20stroke-linejoin%3D%27round%27/%3E%3Cpath%20d%3D%27M62%202%20L30%2027%20L28%2040%20L36%2034%27%20fill%3D%27none%27%20stroke%3D%27%232E2A25%27%20stroke-width%3D%271.2%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") center/contain no-repeat}
+.fly{position:absolute;top:120px;left:0;width:58px;animation:fly 19s linear infinite;z-index:2}
+.fly.b{top:250px;width:54px;animation-duration:27s;animation-delay:-9s}
+@keyframes fly{0%{transform:translate(-80px,40px) rotate(-12deg)}25%{transform:translate(25vw,-20px) rotate(8deg)}50%{transform:translate(50vw,30px) rotate(-6deg)}75%{transform:translate(75vw,-30px) rotate(10deg)}100%{transform:translate(105vw,20px) rotate(-8deg)}}
+
+/* Welt */
+#welt{background:var(--iv)}
+.strip{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:44px max(5vw,18px) 30px;scrollbar-width:thin}
+.wp{margin:0;flex:0 0 min(78vw,400px);scroll-snap-align:center}
+.wp span{display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:#fff;padding:14px;outline:5px dotted var(--iv);outline-offset:-3px;box-shadow:0 0 0 1px #d9cfb6,0 14px 30px rgba(60,30,10,.12);transition:transform .5s}
+.wp:hover span{transform:rotate(-1.2deg) translateY(-6px)}
+.wp:nth-child(even):hover span{transform:rotate(1.2deg) translateY(-6px)}
+.wp img{max-height:100%;object-fit:contain}
+.wp figcaption,.fr figcaption{margin-top:16px;text-align:center;font-size:12px;letter-spacing:.3em;text-transform:uppercase}
+
+/* Freunde */
+#freunde{background:var(--g)}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,2vw,26px);margin-top:50px;align-items:end}
+.fr{margin:0}
+.fr span{display:flex;align-items:flex-end;justify-content:center;height:clamp(150px,26vw,330px)}
+.fr img{max-height:100%;animation:atem 3.2s ease-in-out infinite alternate;transform-origin:50% 100%}
+.fr.dino img,.fr.baer img,.fr.hund img{max-height:78%}
+.fr:nth-child(2) img{animation-delay:-.8s}.fr:nth-child(3) img{animation-delay:-1.6s}.fr:nth-child(4) img{animation-delay:-2.4s}
+.fr:hover img{animation:hops .5s ease-in-out infinite alternate}
+.fr.geist img{max-height:72%;animation:geist 9s ease-in-out infinite}
+@keyframes atem{from{transform:scale(1,1)}to{transform:scale(1.015,.985) rotate(.8deg)}}
+@keyframes hops{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-14px) rotate(3deg)}}
+@keyframes geist{0%,18%{opacity:0;transform:translateY(14px)}30%,70%{opacity:1;transform:translateY(0)}82%,100%{opacity:0;transform:translateY(-14px)}}
+@media(max-width:640px){.row{grid-template-columns:repeat(3,1fr);row-gap:30px}}
+
+/* Post */
+#post{background:var(--bk);color:var(--iv)}
+#post h2{color:var(--br)}
+.pgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:50px}
+.pgrid>img{box-shadow:0 0 0 3px var(--br),0 20px 40px rgba(0,0,0,.3)}
+.wand{display:grid;grid-template-columns:repeat(4,1fr);box-shadow:0 0 0 6px #5b2a1c,0 20px 40px rgba(0,0,0,.3)}
+.fach{position:relative;aspect-ratio:1;border:3px solid #5b2a1c;background:linear-gradient(180deg,#A35F45 0,#93503A 30%,#84452F 100%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 4px 9px;text-decoration:none;color:var(--iv);overflow:hidden}
+.fach i{position:absolute;top:5px;left:0;right:0;text-align:center;font:400 10px Jost;letter-spacing:.14em;opacity:.8}
+.fach b{font:500 clamp(7px,1.05vw,10px) Jost;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;position:relative;z-index:2;background:var(--iv);color:var(--ink);padding:3px 5px}
+.fach .brief{position:absolute;left:22%;right:22%;bottom:34%;aspect-ratio:3/2;background:var(--iv);border:1px solid var(--ink);transform:translateY(70%);transition:transform .4s}
+.fach img{position:absolute;height:52%;bottom:26%;left:50%;transform:translate(-50%,120%);transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.fach:hover img,.fach:focus-visible img{transform:translate(-50%,0)}
+.fach:hover .brief{transform:translateY(160%)}
+.fach.zu{opacity:.55}
+.fach.zu em{position:absolute;top:44%;font:400 10px Jost;letter-spacing:.2em;text-transform:uppercase;font-style:normal}
+.stempel{display:inline-flex;flex-direction:column;align-items:center;gap:5px;border:2px solid var(--br);outline:1px solid var(--br);outline-offset:4px;color:var(--br);padding:12px 22px;transform:rotate(-5deg);margin:54px auto 0}
+.stempel b{font:500 15px Jost;letter-spacing:.3em;text-transform:uppercase}
+.stempel small{font-size:10px;letter-spacing:.3em;text-transform:uppercase}
+.js .stempel{opacity:0;transform:rotate(-14deg) scale(2.2)}
+.js .stempel.in{opacity:1;transform:rotate(-5deg) scale(1);transition:transform .28s cubic-bezier(.2,2,.4,1),opacity .15s}
+#post .grid{margin-top:26px}
+#post .pc .ph{background:var(--g);border-color:transparent}
+@media(max-width:820px){.pgrid{grid-template-columns:1fr}}
+
+/* Spiel */
+#spiel{background:var(--g);text-align:center}
+.such{display:grid;grid-template-columns:repeat(4,1fr);max-width:520px;margin:44px auto 0;box-shadow:0 0 0 6px #5b2a1c,0 20px 40px rgba(60,30,10,.2)}
+.tuer{position:relative;aspect-ratio:1;border:3px solid #5b2a1c;background:#84452F;padding:0;cursor:pointer;overflow:hidden}
+.tuer::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#B06A4E,#93503A);transform-origin:left;transition:transform .5s;z-index:2;border-right:2px solid #5b2a1c}
+.tuer::after{content:attr(data-n);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 20px Bodoni,serif;color:var(--iv);z-index:3;transition:opacity .2s}
+.tuer.auf::before{transform:perspective(400px) rotateY(-105deg)}
+.tuer.auf::after{opacity:0}
+.tuer img{position:absolute;height:74%;left:50%;bottom:8%;transform:translateX(-50%)}
+.tuer .env{position:absolute;width:56%;left:22%;bottom:20%}
+.sinfo{margin-top:26px;min-height:26px}
+.gewonnen{display:none;margin-top:26px}
+.gewonnen.in{display:block}
+.gewonnen .stempel{border-color:var(--bk);outline-color:var(--bk);color:var(--bk);margin-top:6px;opacity:1!important;animation:plopp .35s cubic-bezier(.2,2,.4,1)}
+@keyframes plopp{from{transform:rotate(-16deg) scale(2.4);opacity:0}to{transform:rotate(-5deg) scale(1);opacity:1}}
+.regen{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.regen span{position:absolute;top:-60px;width:34px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(260deg)}}
+
+/* Themen */
+.thema .tc{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:clamp(24px,5vw,60px);align-items:start;margin-top:50px}
+.tbuch{position:relative;display:block;padding:0;border:0;background:none;cursor:pointer;color:inherit;font:inherit;width:100%}
+.tbuch img{width:100%;box-shadow:14px 16px 0 rgba(0,0,0,.12),0 10px 30px rgba(0,0,0,.2);transition:transform .45s}
+.tbuch:hover img{transform:rotate(-2deg) translateY(-8px)}
+.tbuch span{display:block;margin-top:24px;font-size:12px;letter-spacing:.3em;text-transform:uppercase}
+.tbuch.leer{aspect-ratio:1;border:1px dashed currentColor;display:flex;align-items:center;justify-content:center;cursor:default}
+.tbuch.leer span{margin:0}
+.t-nacht{background:#2f3a4d;color:var(--iv)}
+.t-geb{background:var(--iv)}
+.t-xmas{background:#2F4A3C;color:var(--iv)}
+.t-nacht .pc .ph,.t-xmas .pc .ph{border-color:transparent}
+@media(max-width:760px){.thema .tc{grid-template-columns:1fr}.tbuch{max-width:300px;margin:auto}}
+
+/* Karten */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px}
+.pc{display:flex;flex-direction:column;gap:3px;text-decoration:none;font-size:14px}
+.pc .ph{background:#fff;padding:12px;display:flex;align-items:center;justify-content:center;aspect-ratio:1;margin-bottom:8px;border:1px solid #e3d9c2;transition:transform .35s}
+.pc:hover .ph{transform:translateY(-6px) rotate(-1.5deg)}
+.pc img{max-height:100%;box-shadow:3px 4px 10px rgba(0,0,0,.16)}
+.pc b{font-weight:500;letter-spacing:.04em}
+.pc small{opacity:.65;font-size:12px}
+#drucken{background:var(--iv)}
+
+footer{background:var(--bk);color:var(--br);text-align:center;padding:60px 20px}
+footer .wm{font-size:26px;display:block}
+footer p{margin:18px 0 0;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--iv);opacity:.8}
+
+dialog{border:0;padding:0;background:transparent;max-width:none;width:100vw;height:100dvh;max-height:none}
+dialog::backdrop{background:rgba(40,12,18,.9)}
+dialog .in{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--iv);padding:16px}
+dialog .stage{width:min(94vw,150vh,1000px);margin:0}
+dialog .zu{position:absolute;top:14px;right:14px}
+
+.js .rv{opacity:0;transform:translateY(26px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity .7s,transform .7s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv,.js .stempel{opacity:1;transform:none}.fr.geist img{opacity:1}}
+.shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 18px}@media(min-width:760px){.shop{grid-template-columns:repeat(4,minmax(0,1fr))}}.sp{margin:0;text-align:left;display:flex;flex-direction:column}.si{aspect-ratio:5/6;overflow:hidden}.si img{width:100%;height:100%;object-fit:cover;display:block}.sp h4{font-family:Bodoni,serif;font-weight:400;font-size:20px;line-height:1.2;margin:12px 0 4px}.sp p{font-family:Jost,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 12px;opacity:.75;flex:1}.pr{font-family:Bodoni,serif;font-size:19px;margin:0 0 12px}.sp p{flex:0 0 auto!important;margin-bottom:6px!important}.sp h4{flex:0 0 auto}.sp .pr{flex:1}.sp button{align-self:flex-start;font-family:Jost,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;background:none;color:#2E2A25;border:1px solid #2E2A25;padding:9px 14px 8px;cursor:pointer}.sp button[aria-pressed=true]{background:#6E1F2D;border-color:#6E1F2D;color:#FBF6EA}
+header{background:var(--iv);color:var(--ink);border-bottom:1px solid rgba(46,42,37,.14)}header .wm{color:var(--ink)}nav a{color:var(--ink)}nav a:hover{color:#B5654A}
+#buch{background:var(--iv)}.walk{border-bottom:0}#welt{background:var(--iv)}#freunde{background:var(--iv)}#spiel{background:var(--iv)}#drucken{background:var(--iv)}
+.btn:hover,.btn[aria-pressed=true]{background:var(--ink);color:var(--iv);border-color:var(--ink)}.sp button[aria-pressed=true]{background:#2E2A25;border-color:#2E2A25}
+.tuer{border:1px solid rgba(46,42,37,.35);background:#E3D9C8}.tuer::before{background:#ECE4D7;border-right:1px solid rgba(46,42,37,.3)}.tuer::after{color:var(--ink)}.gewonnen .stempel{border-color:var(--ink);color:var(--ink)}
+.t-nacht,.t-xmas{background:#ECE4D7;color:var(--ink)}.t-geb{background:var(--iv)}.t-nacht .pc .ph,.t-xmas .pc .ph{border-color:#e3d9c2}
+footer{background:#ECE4D7;color:var(--ink)}footer p{color:var(--ink)}footer .wm{color:var(--ink)}dialog::backdrop{background:rgba(46,42,37,.92)}
+#post{display:none}body.ed #post{display:block}body.ed main>section:not(#post),body.ed section:not(#post){display:none}.zur{display:inline-block;margin:0 0 18px;font-family:Jost,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:inherit;border-bottom:1px solid currentColor;padding-bottom:2px}
+.mto{text-align:center;font-family:Jost,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin:18px 0 30px;line-height:1.9}button.si{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}#gal{height:fit-content!important;max-height:94vh!important;margin:auto;border:0;padding:0;background:#ECE4D7;max-width:min(92vw,520px);width:100%}#gal::backdrop{background:rgba(46,42,37,.9)}#gal img{display:block;width:100%}#gal .gc{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-family:Jost,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase}#gal button{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:1px solid #2E2A25;color:#2E2A25;padding:8px 12px;cursor:pointer}
+#drucken{padding-bottom:0}#drucken>h2{text-align:center}.band{padding:56px 0 64px}.band .bt{font-family:Bodoni,serif;font-size:38px;font-weight:400;letter-spacing:.01em;text-transform:none;display:block;text-align:center;margin:0 0 34px}.band .bt::after{display:none}
+.b-post{background:#F2E6BF}.b-laden{background:#C9D6DF}.b-bau{background:#E7C4B2}.b-kueche{background:#C7CDB5}.b-sticker{background:#F4EEDF}.b-geburtstag{background:#E9C9C1}.b-nacht{background:#2f3a4d;color:#FBF6EA}.b-weihnachten{background:#2F4A3C;color:#FBF6EA}.b-alltag{background:#ECE4D7}.b-gross{background:#2E3646;color:#FBF6EA}
+.band .pc .ph{border-color:transparent}.eu{font-style:normal;font-family:Bodoni,serif;font-size:17px;margin-top:4px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="wm" href="#buch">DINODINO</a><nav><a href="#brief">Post</a><a href="#buecher">Bücher</a><a href="#puppen">Puppen</a><a href="#drucken">Ausdrucken</a><a href="#spiel">Spiel</a><a href="#welt">Zu Hause</a><a href="#edition" id="edl">Edition Postamt</a></nav></div></header>
+
+<section id="buch">
+<span class="fly" aria-hidden="true"><span class="env"></span></span><span class="fly b" aria-hidden="true"><span class="flieger"></span></span>
+<div class="wrap">
+<h1>DINODINO</h1>
+
+<div class="stage"><div class="book start" id="b0" data-book="post" aria-label="Bilderbuch zum Blättern"></div></div>
+<div class="bctl"><button class="btn" data-go="-1" aria-label="Zurückblättern">‹</button><span class="cap pos" id="pos0"></span><button class="btn" data-go="1" aria-label="Weiterblättern">›</button></div>
+<div class="bctl"><button class="btn" data-pick="post" aria-pressed="true">Dino Dino geht zur Post</button><button class="btn" data-pick="geb" aria-pressed="false">Dino Dino hat Geburtstag</button><button class="btn" data-pick="nacht" aria-pressed="false">Gute Nacht, Dino Dino</button><button class="btn" data-pick="xmas" aria-pressed="false">Dino Dino feiert Weihnachten</button></div>
+</div>
+<div class="walk" aria-hidden="true"><span class="w"><img src="img/k_hund.png" alt=""></span><span class="w"><img src="img/k_hase.png" alt=""></span><span class="w"><img src="img/k_dino.png" alt=""></span><span class="w"><img src="img/k_baer.png" alt=""></span></div>
+</section>
+
+<section id="brief" style="background:#F2E6BF"><div class="wrap" style="text-align:center"><h2 class="rv">Post von Dino Dino</h2><p class="mto rv">Jeden Monat ein Brief &nbsp;·&nbsp; Der erste ist gratis</p><a class="rv" href="pdf/Dino-Dino-Post-Brief-Nr-1.pdf" target="_blank" rel="noopener" style="display:inline-block"><img loading="lazy" src="img/brief1.jpg" alt="Brief Nr. 1 von Dino Dino" style="width:min(70vw,300px);display:block;margin:0 auto;box-shadow:4px 6px 16px rgba(0,0,0,.16);transform:rotate(-2deg)"></a><p style="margin:30px 0 0"><a class="btn rv" href="pdf/Dino-Dino-Post-Brief-Nr-1.pdf" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">Brief Nr. 1 ausdrucken</a></p></div></section>
+
+<section id="buecher" style="background:#ECE4D7"><div class="wrap"><h2 class="rv">Die Bücher</h2><div class="shop"><article class="sp rv"><button type="button" class="si" data-g="b_post_01.jpg,b_post_02.jpg,b_post_06.jpg,b_post_08.jpg,b_post_12.jpg" aria-label="Dino Dino geht zur Post, Bilder ansehen"><img loading="lazy" src="img/b_post_01.jpg" alt="Dino Dino geht zur Post"></button><h4>Dino Dino geht zur Post</h4><p>Pappbilderbuch, 12 Seiten</p><div class="pr">16 €</div><button type="button" class="vm" aria-pressed="false">Vormerken</button></article><article class="sp rv"><button type="button" class="si" data-g="b_geb_01.jpg,b_geb_02.jpg,b_geb_06.jpg,b_geb_08.jpg,b_geb_12.jpg" aria-label="Dino Dino hat Geburtstag, Bilder ansehen"><img loading="lazy" src="img/b_geb_01.jpg" alt="Dino Dino hat Geburtstag"></button><h4>Dino Dino hat Geburtstag</h4><p>Pappbilderbuch, 12 Seiten</p><div class="pr">16 €</div><button type="button" class="vm" aria-pressed="false">Vormerken</button></article><article class="sp rv"><button type="button" class="si" data-g="b_nacht_01.jpg,b_nacht_02.jpg,b_nacht_06.jpg,b_nacht_08.jpg,b_nacht_12.jpg" aria-label="Gute Nacht, Dino Dino, Bilder ansehen"><img loading="lazy" src="img/b_nacht_01.jpg" alt="Gute Nacht, Dino Dino"></button><h4>Gute Nacht, Dino Dino</h4><p>Pappbilderbuch, 12 Seiten</p><div class="pr">16 €</div><button type="button" class="vm" aria-pressed="false">Vormerken</button></article><article class="sp rv"><button type="button" class="si" data-g="b_xmas_01.jpg,b_xmas_02.jpg,b_xmas_06.jpg,b_xmas_08.jpg,b_xmas_12.jpg" aria-label="Dino Dino feiert Weihnachten, Bilder ansehen"><img loading="lazy" src="img/b_xmas_01.jpg" alt="Dino Dino feiert Weihnachten"></button><h4>Dino Dino feiert Weihnachten</h4><p>Pappbilderbuch, 12 Seiten</p><div class="pr">16 €</div><button type="button" class="vm" aria-pressed="false">Vormerken</button></article></div></div></section>
+
+<section id="puppen" style="background:#ECE4D7"><div class="wrap"><h2 class="rv">Die Puppen</h2><p class="mto rv">Von Hand genäht &nbsp;·&nbsp; Auf Bestellung &nbsp;·&nbsp; Das dauert ein paar Wochen</p><div class="shop"><article class="sp rv"><button type="button" class="si" data-g="s_kind.jpg,s_kind_2.jpg,s_kind_3.jpg,s_alle.jpg" aria-label="Die Puppe, Bilder ansehen"><img loading="lazy" src="img/s_kind.jpg" alt="Die Puppe"></button><h4>Die Puppe</h4><p>Leinen, im Schlafanzug</p><div class="pr">39 €</div><button type="button" class="vm" aria-pressed="false">Vormerken</button></article><article class="sp rv"><button type="button" class="si" data-g="s_dino.jpg,s_dino_2.jpg,s_dino_3.jpg,s_alle.jpg" aria-label="Kostüm Dino, Bilder ansehen"><img loading="lazy" src="img/s_dino.jpg" alt="Kostüm Dino"></button><h4>Kostüm Dino</h4><p>zum Anziehen</p><div class="pr">19 €</div><button type="button" class="vm" aria-pressed="false">Vormerken</button></article><article class="sp rv"><button type="button" class="si" data-g="s_hase.jpg,s_hase_2.jpg,s_hase_3.jpg,s_alle.jpg" aria-label="Kostüm Hase, Bilder ansehen"><img loading="lazy" src="img/s_hase.jpg" alt="Kostüm Hase"></button><h4>Kostüm Hase</h4><p>zum Anziehen</p><div class="pr">19 €</div><button type="button" class="vm" aria-pressed="false">Vormerken</button></article><article class="sp rv"><button type="button" class="si" data-g="s_baer.jpg,s_baer_2.jpg,s_baer_3.jpg,s_alle.jpg" aria-label="Kostüm Bär, Bilder ansehen"><img loading="lazy" src="img/s_baer.jpg" alt="Kostüm Bär"></button><h4>Kostüm Bär</h4><p>zum Anziehen</p><div class="pr">19 €</div><button type="button" class="vm" aria-pressed="false">Vormerken</button></article><article class="sp rv"><button type="button" class="si" data-g="s_hund.jpg,s_hund_2.jpg,s_hund_3.jpg,s_alle.jpg" aria-label="Kostüm Hund, Bilder ansehen"><img loading="lazy" src="img/s_hund.jpg" alt="Kostüm Hund"></button><h4>Kostüm Hund</h4><p>zum Anziehen</p><div class="pr">19 €</div><button type="button" class="vm" aria-pressed="false">Vormerken</button></article><article class="sp rv"><button type="button" class="si" data-g="s_fee.jpg,s_fee_2.jpg,s_fee_3.jpg,s_alle.jpg" aria-label="Kostüm Fee, Bilder ansehen"><img loading="lazy" src="img/s_fee.jpg" alt="Kostüm Fee"></button><h4>Kostüm Fee</h4><p>mit Flügeln, Stab und Kranz</p><div class="pr">19 €</div><button type="button" class="vm" aria-pressed="false">Vormerken</button></article><article class="sp rv"><button type="button" class="si" data-g="s_geist.jpg,s_geist_2.jpg,s_geist_3.jpg" aria-label="Geist Geist, Bilder ansehen"><img loading="lazy" src="img/s_geist.jpg" alt="Geist Geist"></button><h4>Geist Geist</h4><p>Leinen</p><div class="pr">24 €</div><button type="button" class="vm" aria-pressed="false">Vormerken</button></article></div></div></section>
+
+<section id="drucken"><h2 class="rv" style="padding-top:8px">Zum Ausdrucken</h2><p class="mto rv">Jedes Heft 9 € &nbsp;·&nbsp; Eines ist gratis</p><div class="band b-post" id="t-post"><div class="wrap"><h3 class="bt rv">Post</h3><div class="grid"><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Das-Geheimnis-von-Fach-13-A4.jpg" alt=""></span><b>Das Geheimnis von Fach 13</b><small>Rätselbuch, 15 Seiten, ab 8 Jahren</small><em class="eu">9 €</em></div><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Post-Set-mit-Raetseln-A4.jpg" alt=""></span><b>Post-Set mit Rätseln</b><small>18 Seiten, ab 4 Jahren</small><em class="eu">9 €</em></div><a class="pc rv" href="pdf/DinoDino-Post-Aufgaben-A4.pdf" target="_blank" rel="noopener"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Post-Aufgaben-A4.jpg" alt=""></span><b>Post Aufgaben</b><small>10 Seiten, ab 5 Jahren</small><em class="eu">Gratis</em></a></div></div></div><div class="band b-laden" id="t-laden"><div class="wrap"><h3 class="bt rv">Einkaufsladen</h3><div class="grid"><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Der-Einkaufsladen-A4.jpg" alt=""></span><b>Der Einkaufsladen</b><small>16 Seiten, ab 4 Jahren</small><em class="eu">9 €</em></div></div></div></div><div class="band b-bau" id="t-bau"><div class="wrap"><h3 class="bt rv">Baustelle</h3><div class="grid"><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-auf-der-Baustelle-A4.jpg" alt=""></span><b>Dino Dino auf der Baustelle</b><small>11 Seiten, ab 4 Jahren</small><em class="eu">9 €</em></div><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Bagger-zum-Ausmalen-A4.jpg" alt=""></span><b>Bagger zum Ausmalen</b><small>14 Seiten, ab 2 Jahren</small><em class="eu">9 €</em></div><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-baut-ein-Haus-Minibuch-10x10.jpg" alt=""></span><b>Dino Dino baut ein Haus</b><small>Minibuch 10 × 10 cm, 16 Seiten</small><em class="eu">9 €</em></div></div></div></div><div class="band b-kueche" id="t-kueche"><div class="wrap"><h3 class="bt rv">Küche</h3><div class="grid"><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Mein-Rezeptbuch-A4.jpg" alt=""></span><b>Mein Rezeptbuch</b><small>23 Seiten, zum Sammeln</small><em class="eu">9 €</em></div></div></div></div><div class="band b-geburtstag" id="t-geburtstag"><div class="wrap"><h3 class="bt rv">Geburtstag</h3><div class="grid"><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Geburtstag-zum-Ausdrucken-A4.jpg" alt=""></span><b>Geburtstag zum Ausdrucken</b><small>9 Seiten: Malbild, Hüte, Wimpel, Einladungen</small><em class="eu">9 €</em></div><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Partyhuete-A4-quer.jpg" alt=""></span><b>Partyhüte</b><small>5 Stück zum Aufsetzen</small><em class="eu">9 €</em></div></div></div></div><div class="band b-weihnachten" id="t-weihnachten"><div class="wrap"><h3 class="bt rv">Weihnachten</h3><div class="grid"><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Weihnachten-zum-Ausdrucken-A4.jpg" alt=""></span><b>Weihnachten zum Ausdrucken</b><small>19 Seiten in Rot, Grün und Karo</small><em class="eu">9 €</em></div><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Adventskalender-mit-Tueren-A4.jpg" alt=""></span><b>Adventskalender mit Türen</b><small>2 Blätter und Anleitung</small><em class="eu">9 €</em></div><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Muster-Tannenbaum-und-Geschenke-A4.jpg" alt=""></span><b>Muster Tannenbaum und Geschenke</b><small>5 Bögen</small><em class="eu">9 €</em></div></div></div></div><div class="band b-sticker" id="t-sticker"><div class="wrap"><h3 class="bt rv">Sticker</h3><div class="grid"><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Stickerheft-A4.jpg" alt=""></span><b>Das Stickerheft</b><small>11 Seiten, fünf Welten und vier Bogen</small><em class="eu">9 €</em></div></div></div></div><div class="band b-alltag" id="t-alltag"><div class="wrap"><h3 class="bt rv">Für jeden Tag</h3><div class="grid"><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Das-grosse-Malbuch-A4.jpg" alt=""></span><b>Das große Malbuch</b><small>18 Seiten</small><em class="eu">9 €</em></div><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Raetselheft-Freunde-A4.jpg" alt=""></span><b>Rätselheft Freunde</b><small>9 Seiten</small><em class="eu">9 €</em></div><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Memory-A4.jpg" alt=""></span><b>Memory</b><small>24 Karten, Rückseite mit Punkten</small><em class="eu">9 €</em></div><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Anziehpuppe-A4.jpg" alt=""></span><b>Anziehpuppe</b><small>Das Kind und fünf Kostüme</small><em class="eu">9 €</em></div><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Stabfiguren-A4.jpg" alt=""></span><b>Stabfiguren</b><small>bunt und zum Ausmalen</small><em class="eu">9 €</em></div><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Freundebuch-A4.jpg" alt=""></span><b>Freundebuch</b><small>9 Seiten</small><em class="eu">9 €</em></div><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Briefpapier-A4-mit-Muster.jpg" alt=""></span><b>Briefpapier mit Muster</b><small>5 Sorten, beidseitig</small><em class="eu">9 €</em></div><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Briefumschlag-A4.jpg" alt=""></span><b>Briefumschlag</b><small>3 Stück zum Kleben</small><em class="eu">9 €</em></div><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Postkarten-Freunde-A4.jpg" alt=""></span><b>Postkarten</b><small>8 Motive mit Rückseite</small><em class="eu">9 €</em></div><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Gutscheine-A4.jpg" alt=""></span><b>Gutscheine</b><small>9 Stück</small><em class="eu">9 €</em></div><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Geschenkanhaenger-A4.jpg" alt=""></span><b>Geschenkanhänger</b><small>neutral, Geburtstag, Weihnachten</small><em class="eu">9 €</em></div><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Geschenkpapier-A4.jpg" alt=""></span><b>Geschenkpapier</b><small>5 Bögen</small><em class="eu">9 €</em></div><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Schachteln-zum-Basteln-A4.jpg" alt=""></span><b>Schachteln zum Basteln</b><small>Würfel, Kissen, Haus</small><em class="eu">9 €</em></div><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Tischset-A4-quer.jpg" alt=""></span><b>Tischset</b><small>Teller, Besteck, Glas</small><em class="eu">9 €</em></div></div></div></div><div class="band b-gross" id="t-gross"><div class="wrap"><h3 class="bt rv">Für Große</h3><div class="grid"><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_Dino-Dino-Fuer-Grosse-A4.jpg" alt=""></span><b>Für Große</b><small>8 Seiten, für Eltern</small><em class="eu">9 €</em></div></div></div></div></section>
+
+<section id="spiel"><div class="wrap"><h2 class="rv">Wo ist Geist Geist?</h2>
+<div class="such" id="such"></div>
+<p class="sinfo cap" id="sinfo" aria-live="polite"></p>
+<div class="gewonnen" id="gew"><div class="stempel"><b>Gewonnen</b><small>Dino Dino Post</small></div><p style="margin-top:34px"><a class="btn" style="text-decoration:none;display:inline-block" href="pdf/DinoDino-Post-Aufgaben-A4.pdf" target="_blank" rel="noopener">Postdiplom drucken</a></p></div>
+<p style="margin-top:26px"><button class="btn" id="neu">Noch einmal</button></p>
+</div></section>
+
+<section id="welt"><h2 class="rv">Bei Dino Dino zu Hause</h2><div class="strip"><figure class="wp rv"><span><img loading="lazy" src="img/kueche.jpg" alt="Die Küche"></span><figcaption>Die Küche</figcaption></figure><figure class="wp rv"><span><img loading="lazy" src="img/laufen.gif" alt="Die Küche"></span><figcaption>Die Küche</figcaption></figure><figure class="wp rv"><span><img loading="lazy" src="img/weltraum.jpg" alt="Das Weltall"></span><figcaption>Das Weltall</figcaption></figure><figure class="wp rv"><span><img loading="lazy" src="img/blumen.jpg" alt="Die Wiese"></span><figcaption>Die Wiese</figcaption></figure><figure class="wp rv"><span><img loading="lazy" src="img/nacht.jpg" alt="Die Nacht"></span><figcaption>Die Nacht</figcaption></figure><figure class="wp rv"><span><img loading="lazy" src="img/l_zimmer.png" alt="Das Zimmer"></span><figcaption>Das Zimmer</figcaption></figure><figure class="wp rv"><span><img loading="lazy" src="img/postamt.jpg" alt="Das Postamt"></span><figcaption>Das Postamt</figcaption></figure></div></section>
+
+<section id="freunde"><div class="wrap"><h2 class="rv">Alle da</h2><div class="row"><figure class="fr dino"><span><img src="img/k_dino.png" alt="Dino Dino"></span><figcaption>Dino Dino</figcaption></figure><figure class="fr hase"><span><img src="img/k_hase.png" alt="Hase Hase"></span><figcaption>Hase Hase</figcaption></figure><figure class="fr baer"><span><img src="img/k_baer.png" alt="Bär Bär"></span><figcaption>Bär Bär</figcaption></figure><figure class="fr hund"><span><img src="img/k_hund.png" alt="Hund Hund"></span><figcaption>Hund Hund</figcaption></figure><figure class="fr geist"><span><img src="img/k_geist.png" alt="Geist Geist"></span><figcaption>Geist Geist</figcaption></figure></div></div></section>
+
+<section id="post"><div class="wrap"><a class="zur" href="#buch">‹ Zurück</a><h2 class="rv">Edition Postamt</h2>
+<div class="pgrid"><img class="rv" loading="lazy" src="img/postamt.jpg" alt="Das Postamt von Dino Dino mit Fächerwand, Theke und Hase Hase"><div class="wand rv"><a class="fach" href="#buch"><i>01</i><span class="brief"></span><img src=img/k_hase.png alt=><b>Post</b></a><a class="fach" href="#t-nacht"><i>02</i><span class="brief"></span><img src=img/k_baer.png alt=><b>Gute Nacht</b></a><a class="fach" href="#t-geburtstag"><i>03</i><span class="brief"></span><img src=img/k_dino.png alt=><b>Geburtstag</b></a><a class="fach" href="#t-weihnachten"><i>04</i><span class="brief"></span><img src=img/k_hund.png alt=><b>Weihnachten</b></a><div class="fach zu"><i>05</i><b>Ostern</b><em>folgt</em></div><div class="fach zu"><i>06</i><b>Wandertag</b><em>folgt</em></div><div class="fach zu"><i>07</i><b>Baden</b><em>folgt</em></div><div class="fach zu"><i>08</i><b>Urlaub</b><em>folgt</em></div></div></div>
+<div style="text-align:center"><div class="stempel"><b>Dino Dino Post</b><small>Nr. 1</small></div></div>
+<h3>Zum Selbermachen</h3><div class="grid"><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Das-Geheimnis-von-Fach-13-A4.jpg" alt=""></span><b>Das Geheimnis von Fach 13</b><small>Rätselbuch, 15 Seiten, ab 8 Jahren</small><em class="eu">9 €</em></div><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Post-Set-mit-Raetseln-A4.jpg" alt=""></span><b>Post-Set mit Rätseln</b><small>18 Seiten, ab 4 Jahren</small><em class="eu">9 €</em></div><a class="pc rv" href="pdf/DinoDino-Post-Aufgaben-A4.pdf" target="_blank" rel="noopener"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Post-Aufgaben-A4.jpg" alt=""></span><b>Post Aufgaben</b><small>10 Seiten, ab 5 Jahren</small><em class="eu">Gratis</em></a><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Briefpapier-A4-mit-Muster.jpg" alt=""></span><b>Briefpapier mit Muster</b><small>5 Sorten, beidseitig</small><em class="eu">9 €</em></div><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Briefumschlag-A4.jpg" alt=""></span><b>Briefumschlag</b><small>3 Stück zum Kleben</small><em class="eu">9 €</em></div><div class="pc rv"><span class="ph"><img loading="lazy" src="img/p_DinoDino-Postkarten-Freunde-A4.jpg" alt=""></span><b>Postkarten</b><small>8 Motive mit Rückseite</small><em class="eu">9 €</em></div></div>
+</div></section>
+
+<footer><span class="wm">DINODINO</span><p>Gezeichnet von Luisa Cornelius</p><p>Entwurf, Stand 6. Dezember 2026</p></footer>
+
+<dialog id="gal" aria-label="Bilder"><img id="gi" alt=""><div class="gc"><button type="button" id="gp">‹</button><span id="gn"></span><button type="button" id="gx">›</button><button type="button" id="gz">Schließen</button></div></dialog><dialog id="dlg" aria-label="Bilderbuch"><div class="in"><button class="btn zu" id="dzu">Schließen</button><div class="stage"><div class="book start" id="b1"></div></div><div class="bctl"><button class="btn" data-go1="-1" aria-label="Zurückblättern">‹</button><span class="cap pos" id="pos1"></span><button class="btn" data-go1="1" aria-label="Weiterblättern">›</button></div></div></dialog>
+
+<script>
+document.documentElement.classList.add('js');
+function Buch(el,pos){
+  var n=0,L=6,key='post';
+  function bau(k){key=k;n=0;el.innerHTML='';
+    for(var i=0;i<L;i++){var d=document.createElement('div');d.className='leaf';
+      var p=function(x){return 'img/b_'+k+'_'+(x<10?'0':'')+x+'.jpg'};
+      d.innerHTML='<img src="'+p(2*i+1)+'" alt="Seite '+(2*i+1)+'"><img class="bck" src="'+p(2*i+2)+'" alt="Seite '+(2*i+2)+'">';
+      (function(i){d.addEventListener('click',function(){geh(i<n?-1:1)})})(i);el.appendChild(d)}
+    zeig()}
+  function zeig(){var ls=el.children;for(var i=0;i<L;i++){ls[i].classList.toggle('fl',i<n);ls[i].style.zIndex=i<n?i+1:L-i}
+    el.classList.toggle('start',n===0);el.classList.toggle('end',n===L);
+    if(pos)pos.textContent=n===0?'Titel':n===L?'Ende':(2*n)+' – '+(2*n+1)}
+  function geh(d){n=Math.max(0,Math.min(L,n+d));zeig()}
+  return {bau:bau,geh:geh,key:function(){return key}}
+}
+var B0=Buch(document.getElementById('b0'),document.getElementById('pos0'));B0.bau('post');
+var B1=Buch(document.getElementById('b1'),document.getElementById('pos1'));
+document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){B0.geh(+b.dataset.go)})});
+document.querySelectorAll('[data-go1]').forEach(function(b){b.addEventListener('click',function(){B1.geh(+b.dataset.go1)})});
+document.querySelectorAll('[data-pick]').forEach(function(b){b.addEventListener('click',function(){B0.bau(b.dataset.pick);document.querySelectorAll('[data-pick]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})});
+var dlg=document.getElementById('dlg');
+document.querySelectorAll('.tbuch[data-book]').forEach(function(b){b.addEventListener('click',function(){B1.bau(b.dataset.book);if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');setTimeout(function(){B1.geh(1)},500)})});
+document.getElementById('dzu').addEventListener('click',function(){dlg.close()});
+document.addEventListener('keydown',function(e){var B=dlg.open?B1:B0;if(e.key==='ArrowRight')B.geh(1);if(e.key==='ArrowLeft')B.geh(-1)});
+
+/* Spiel */
+var such=document.getElementById('such'),info=document.getElementById('sinfo'),gew=document.getElementById('gew'),wo,vers,aus;
+var andere=['hase','dino','baer','hund'];
+function spiel(){such.innerHTML='';gew.classList.remove('in');vers=0;aus=false;wo=Math.floor(Math.random()*12);info.textContent='Tippe auf ein Fach';
+  for(var i=0;i<12;i++){(function(i){var t=document.createElement('button');t.className='tuer';t.dataset.n=i+1;t.setAttribute('aria-label','Fach '+(i+1));
+    var r=Math.random();t.innerHTML=i===wo?'<img src="img/k_geist.png" alt="Geist Geist">':r<.4?'<img src="img/k_'+andere[i%4]+'.png" alt="">':r<.75?'<span class="env"></span>':'';
+    t.addEventListener('click',function(){if(aus||t.classList.contains('auf'))return;t.classList.add('auf');vers++;
+      if(i===wo){aus=true;info.textContent='Gefunden beim '+vers+'. Versuch';gew.classList.add('in');regen()}
+      else info.textContent='Hier nicht. Versuch '+vers});
+    such.appendChild(t)})(i)}}
+function regen(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;var r=document.createElement('div');r.className='regen';
+  for(var i=0;i<26;i++){var s=document.createElement('span');s.innerHTML='<span class="env"></span>';s.style.left=Math.random()*100+'vw';s.style.animationDuration=(2.2+Math.random()*2.4)+'s';s.style.animationDelay=Math.random()*.9+'s';r.appendChild(s)}
+  document.body.appendChild(r);setTimeout(function(){r.remove()},6000)}
+document.getElementById('neu').addEventListener('click',spiel);spiel();
+
+/* Einblenden */
+var rv=document.querySelectorAll('.rv,.stempel');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});rv.forEach(function(x){io.observe(x)})}
+else rv.forEach(function(x){x.classList.add('in')});
+document.querySelectorAll('.vm').forEach(function(b){b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Vorgemerkt':'Vormerken'})});(function(){function ed(on){document.body.classList.toggle('ed',on);window.scrollTo(0,0)}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;if(a.getAttribute('href')==='#edition'){e.preventDefault();ed(true)}else if(document.body.classList.contains('ed')){document.body.classList.remove('ed')}});if(location.hash==='#edition')ed(true)})();(function(){var g=document.getElementById('gal'),im=document.getElementById('gi'),L=[],k=0;function z(){im.src='img/'+L[k];document.getElementById('gn').textContent=(k+1)+' / '+L.length}document.querySelectorAll('[data-g]').forEach(function(b){b.addEventListener('click',function(){L=b.dataset.g.split(',');k=0;im.alt=b.getAttribute('aria-label');z();g.showModal()})});document.getElementById('gp').onclick=function(){k=(k+L.length-1)%L.length;z()};document.getElementById('gx').onclick=function(){k=(k+1)%L.length;z()};document.getElementById('gz').onclick=function(){g.close()};g.addEventListener('click',function(e){if(e.target===g)g.close()})})();</script>
+</body>
+</html>
